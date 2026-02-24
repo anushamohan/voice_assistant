@@ -1,0 +1,48 @@
+{
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "chunk_size": 1024,
+    "format": "paInt16",
+    "recording_timeout": 10,
+    "silence_threshold": 0.01
+  },
+  "speech_recognition": {
+    "engine": "google",
+    "language": "en-US",
+    "timeout": 5,
+    "phrase_time_limit": 10
+  },
+  "intent_classification": {
+    "simple_model": "distilbert-base-uncased",
+    "confidence_threshold": 0.7,
+    "complexity_threshold": 0.7,
+    "use_keyword_fallback": true,
+    "bert_for_simple": true,
+    "llm_for_complex": true
+  },
+  "wake_word": {
+    "phrase": "hey bumblebee",
+    "threshold": 0.3,
+    "inference_framework": "onnx",
+    "model_directory": "src/wake_word/models",
+    "onnx_model": "src/wake_word/models/hey_Bumblebee.onnx",
+    "tflite_model": "src/wake_word/models/hey_Bumblebee.tflite"
+  },
+  "api_keys": {
+    "openai": "your_openai_api_key_here",
+    "anthropic": "your_anthropic_api_key_here",
+    "openweather": "your_openweather_api_key_here"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "assistant.log",
+    "max_file_size": "10MB",
+    "backup_count": 5
+  },
+  "conversation": {
+    "max_history": 10,
+    "context_window": 3,
+    "response_timeout": 30
+  }
+}
